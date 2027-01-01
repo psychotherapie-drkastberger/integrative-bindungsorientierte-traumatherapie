@@ -49,6 +49,37 @@
     @media(max-width:960px){.links>a:not(.btn){display:none}.hero-grid,.good-to-good,.about,.cta{grid-template-columns:1fr}.hero-visual{max-width:760px}.trust-grid,.method-grid,.phase-grid{grid-template-columns:1fr}.trust-item+.trust-item{border-left:0;border-top:1px solid var(--line)}.problem-grid{grid-template-columns:1fr 1fr}.problem-card:first-child{grid-column:span 2}.life-grid{grid-template-columns:1fr 1fr}.bilateral-grid{grid-template-columns:1fr}.ages{grid-template-columns:1fr}.age.baby{grid-row:auto}.evidence{grid-template-columns:1fr}}
     @media(max-width:650px){body{font-size:17px}section{padding:4rem 0}.brand small{display:none}.nav .btn{font-size:.82rem;padding-inline:.85rem}.hero{padding-top:3.4rem}.hero-grid{grid-template-columns:1fr}.hero-visual{border-radius:25px}.visual-caption{position:static;border-radius:0;background:#fff}.problem-grid{grid-template-columns:1fr}.problem-card:first-child{grid-column:auto}.life-grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}.mobile{position:fixed;display:grid;grid-template-columns:.8fr 1.2fr;gap:.5rem;left:.7rem;right:.7rem;bottom:.7rem;z-index:60;padding:.55rem;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 12px 35px rgba(24,63,58,.22);border:1px solid rgba(24,63,58,.14);backdrop-filter:blur(14px)}.mobile .btn{min-height:44px;padding:.55rem .65rem;font-size:.83rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  
+    /* Responsive layout: prevent long German compounds and contact links overflowing narrow screens. */
+    @media (max-width: 960px) {
+      .nav, .brand, .links, .wrap, .narrow, .hero-grid > *, .facts > *, .dates > *, .leaders > *, .method-grid > *, .cta > *, .evidence > *, .life-grid > *, .problem-grid > *, .phase-grid > *, .trust-grid > *, .bilateral-grid > *, .ages > *, .line > *, .foot > * { min-width: 0; }
+      h1, h2, h3, h4, p, li, a, .where, .when, .tag, summary { overflow-wrap: anywhere; }
+      h1, h2, h3, h4 { hyphens: auto; }
+      .brand-mark { flex: 0 0 38px; width: 38px; height: 38px; }
+      .btn { max-width: 100%; text-align: center; white-space: normal; }
+    }
+    @media (max-width: 650px) {
+      .wrap, .narrow { width: calc(100% - 2rem); max-width: 100%; }
+      .nav { min-height: 64px; gap: .55rem; padding-block: .4rem; }
+      .brand { gap: .5rem; font-size: .96rem; line-height: 1.25; flex: 1 1 auto; }
+      .brand-mark { flex-basis: 36px; width: 36px; height: 36px; }
+      .links { flex: 0 1 auto; justify-content: flex-end; gap: .35rem; max-width: 48%; }
+      .links .btn { min-height: 42px; padding: .5rem .65rem; font-size: .78rem; }
+      h1 { font-size: clamp(1.8rem, 7.2vw, 2.55rem); max-width: 100%; line-height: 1.12; }
+      h2 { font-size: clamp(1.55rem, 5.7vw, 2.15rem); line-height: 1.18; }
+      h3 { font-size: clamp(1.2rem, 4.5vw, 1.45rem); line-height: 1.25; }
+      .hero { padding-top: 2rem; }
+      .lead, .intro { font-size: 1rem; line-height: 1.6; }
+      .hero-actions { gap: .6rem; }
+      .hero-actions .btn { width: 100%; min-width: 0; }
+      .facts, .dates, .leaders, .method-grid, .cta, .evidence, .life-grid, .problem-grid, .phase-grid, .trust-grid, .bilateral-grid, .ages, .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .date-card, .fact-card, .leader-card, .contact, .method-card { max-width: 100%; padding: 1rem; }
+      .line span { overflow-wrap: anywhere; }
+      .mobile { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); bottom: max(.7rem, env(safe-area-inset-bottom)); }
+      .mobile .btn { min-width: 0; padding: .5rem .35rem; text-align: center; }
+      footer { padding-bottom: 7rem; }
+    }
+
   </style>
 
   <script type="application/ld+json">
